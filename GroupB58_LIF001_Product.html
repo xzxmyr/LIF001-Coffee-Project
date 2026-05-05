@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Coffee Brand Strategy Handbook | LIF001 Group B58</title>
+    <style>
+        /* --- 1. Base Reset & Global Styles --- */
+        :root {
+            --dark-coffee: #4B2C20;
+            --medium-coffee: #6F4E37;
+            --cream: #F5F5DC;
+            --mint-green: #00A86B;
+            --text-dark: #2c1a13;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+            background-color: var(--cream);
+        }
+
+        /* --- 2. Navigation --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            background-color: rgba(75, 44, 32, 0.95);
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(8px);
+        }
+        nav {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 2rem;
+        }
+        .logo { color: var(--cream); font-weight: bold; font-size: 1.2rem; letter-spacing: 1px; }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 1.5rem; }
+        .nav-links a {
+            text-decoration: none; color: var(--cream);
+            font-size: 0.8rem; transition: var(--transition);
+            text-transform: uppercase;
+        }
+        .nav-links a:hover { color: var(--mint-green); }
+
+        /* --- 3. Section Base & Smooth Backgrounds --- */
+        section {
+            min-height: 100vh;
+            padding: 120px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-attachment: fixed; 
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        section.reveal { opacity: 1; transform: translateY(0); }
+
+        /* --- 4. Individual Contextual Backgrounds --- */
+        #hero {
+            background-image: linear-gradient(rgba(245, 245, 220, 0.8), rgba(245, 245, 220, 0.85)), 
+                              url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=2070');
+        }
+
+        #insights {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(245, 245, 220, 0.85)), 
+                              url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&q=80&w=2070');
+        }
+
+        #personas {
+            background-image: linear-gradient(rgba(245, 245, 220, 0.85), rgba(255, 255, 255, 0.9)), 
+                              url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=2047');
+        }
+
+        #strategy {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(245, 245, 220, 0.9)), 
+                              url('https://images.unsplash.com/photo-1497933321027-94483ca4ff32?auto=format&fit=crop&q=80&w=2069');
+        }
+
+        #handbook {
+            background-image: linear-gradient(rgba(245, 245, 220, 0.9), rgba(255, 255, 255, 0.95)), 
+                              url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&q=80&w=2070');
+        }
+
+        #reflections {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(245, 245, 220, 0.95)), 
+                              url('https://images.unsplash.com/photo-1459755486867-b55449bb39ff?auto=format&fit=crop&q=80&w=2069');
+        }
+
+        /* --- 5. Content Styling --- */
+        .content-container { max-width: 1100px; width: 100%; z-index: 2; }
+        
+        h2 {
+            font-size: 2.8rem; color: var(--dark-coffee);
+            margin-bottom: 3rem; text-align: center; text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+        h2::after { content: '☕'; display: block; font-size: 1.5rem; margin-top: 10px; opacity: 0.5; }
+
+        .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
+        .insight-card {
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+            padding: 2.5rem; border-radius: 20px;
+            box-shadow: var(--shadow); border-bottom: 8px solid var(--dark-coffee);
+            transition: var(--transition);
+        }
+        .insight-card:hover { transform: translateY(-10px); background: #fff; }
+
+        .persona-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; perspective: 1000px; }
+        .persona-card { height: 380px; position: relative; transform-style: preserve-3d; transition: transform 0.8s; cursor: pointer; }
+        .persona-card:hover { transform: rotateY(180deg); }
+        .card-front, .card-back {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px;
+            display: flex; flex-direction: column; justify-content: center; padding: 2rem; text-align: center; box-shadow: var(--shadow);
+        }
+        .card-front { background: rgba(255, 255, 255, 0.95); border: 2px solid var(--dark-coffee); }
+        .card-back { background: var(--dark-coffee); color: var(--cream); transform: rotateY(180deg); }
+
+        details { background: rgba(255, 255, 255, 0.9); margin-bottom: 1.5rem; border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+        summary { padding: 1.8rem; font-weight: bold; cursor: pointer; color: var(--dark-coffee); display: flex; justify-content: space-between; list-style: none; }
+        summary::after { content: '＋'; color: var(--mint-green); transition: 0.3s; }
+        details[open] summary::after { transform: rotate(45deg); }
+        .details-content { padding: 1.8rem; border-top: 1px solid #eee; }
+
+        footer { background: var(--dark-coffee); color: var(--cream); text-align: center; padding: 5rem 2rem; }
+
+        .toc-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem; border-radius: 24px;
+            box-shadow: var(--shadow); width: 100%; max-width: 650px;
+        }
+        .toc-list {
+            list-style: none; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px; text-align: left;
+        }
+        .toc-list a {
+            text-decoration: none; color: var(--dark-coffee);
+            font-weight: 600; transition: 0.3s;
+            display: flex; align-items: center;
+        }
+        .toc-list a:hover { color: var(--mint-green); transform: translateX(8px); }
+        .toc-list a::before { content: "☕"; margin-right: 12px; }
+
+        @media (max-width: 768px) {
+            h2 { font-size: 2.2rem; }
+            section { padding: 80px 5%; background-attachment: scroll; }
+            .toc-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">GROUP B58 | COFFEE STRATEGY</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#insights">Insights</a></li>
+                <li><a href="#personas">Personas</a></li>
+                <li><a href="#strategy">Strategy</a></li>
+                <li><a href="#handbook">Handbook</a></li>
+                <li><a href="#reflections">Reflections</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <h1 class="hero-title">Chinese Consumers' Perception of <br><span style="color: var(--mint-green);">Coffee Brands</span></h1>
+        <p class="hero-subtitle">A Strategic Handbook analyzing cognitive gaps between local and foreign coffee brands.</p>
+        <div class="toc-container">
+            <div class="toc-list">
+                <a href="#insights">01 Market Insights</a>
+                <a href="#personas">02 Target Personas</a>
+                <a href="#strategy">03 Competitive Matrix</a>
+                <a href="#handbook">04 Strategy Handbook</a>
+                <a href="#reflections">05 AI & Reflections</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="insights">
+        <div class="content-container">
+            <h2>Market Insights</h2>
+            <div class="insight-grid">
+                <div class="insight-card">
+                    <h3>Price & Value Perception</h3>
+                    <p>Analysis of 200+ surveys shows consumers shifting from foreign brands to seeking high cost-performance in local ones.</p>
+                </div>
+                <div class="insight-card">
+                    <h3>Social Space Misalignment</h3>
+                    <p>While foreign brands dominate the "Third Space," local brands rise by meeting functional "grab-and-go" needs.</p>
+                </div>
+                <div class="insight-card">
+                    <h3>Localized Flavors</h3>
+                    <p>Innovations like "Raw Coconut Latte" provide a distinct competitive advantage for Chinese brands.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="personas">
+        <div class="content-container">
+            <h2>Target Consumer Personas</h2>
+            <div class="persona-grid">
+                <div class="persona-card">
+                    <div class="card-front"><h3>Office Fueler</h3><p>"Essential workplace fuel."</p></div>
+                    <div class="card-back"><h4>Strategy</h4><p>Morning subscriptions and optimized APP ordering for zero wait.</p></div>
+                </div>
+                <div class="persona-card">
+                    <div class="card-front"><h3>Space Seekers</h3><p>"Renting social moments."</p></div>
+                    <div class="card-back"><h4>Strategy</h4><p>Community-based shared-work themes with power facilities.</p></div>
+                </div>
+                <div class="persona-card">
+                    <div class="card-front"><h3>Trend Followers</h3><p>"Visual expression."</p></div>
+                    <div class="card-back"><h4>Strategy</h4><p>Launch cross-industry collaborations with art brands.</p></div>
+                </div>
+                <div class="persona-card">
+                    <div class="card-front"><h3>Rational Drinkers</h3><p>"Smart cost-control."</p></div>
+                    <div class="card-back"><h4>Strategy</h4><p>Implement eco-cup discounts to build loyalty.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="strategy">
+        <div class="content-container" style="text-align: center;">
+            <h2>Competitive Strategy Matrix</h2>
+            <div class="insight-card" style="max-width: 850px; margin: 0 auto; border-left: 10px solid var(--dark-coffee); background: rgba(255,255,255,0.95);">
+                <p style="font-size: 1.5rem; font-style: italic; color: var(--medium-coffee); line-height: 1.6;">
+                    "Local brands should breakthrough via <b>Scene Innovation</b> and <b>Cultural Empowerment</b>. Embedding coffee into the specific textures of Chinese daily life—community, art, and sports."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="handbook">
+        <div class="content-container">
+            <h2>Strategy Handbook</h2>
+            <details open>
+                <summary>Project A: 24 Solar Terms Series</summary>
+                <div class="details-content">
+                    <p>Launching specialty drinks based on traditional Chinese seasons to deepen cultural identity.</p>
+                </div>
+            </details>
+            <details>
+                <summary>Project B: Community Festival</summary>
+                <div class="details-content">
+                    <p>Low-cost community market templates to build strong local neighborhood ties.</p>
+                </div>
+            </details>
+            <details>
+                <summary>Project C: Zero-Carbon Recycling</summary>
+                <div class="details-content">
+                    <p>Incentivizing recyclable cups to reflect global citizenship and sustainable development.</p>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <section id="reflections">
+        <div class="content-container">
+            <h2>Reflections on Project & AI</h2>
+            <div class="insight-card" style="border-left: 10px solid var(--mint-green);">
+                <p>Throughout this project, AI saved <b>30% of data processing time</b>. This efficiency allowed us to focus on strategic design from over 200 surveys. This proved digital literacy is about combining AI logic with market insight.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 XJTLU LIF001 Group B58 | Due Date: May 15, 2026</p>
+        <p style="margin-top: 10px; opacity: 0.6; font-size: 0.7rem;">Xiangyu Xi (Computer Science & Tech)</p>
+    </footer>
+
+    <script>
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('section').forEach(s => revealObserver.observe(s));
+    </script>
+</body>
+</html>
